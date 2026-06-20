@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>医学研究の rationale 構築ハンズオン 事前準備ガイド</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f8fb;
+      --paper: #ffffff;
+      --text: #18202a;
+      --muted: #5a6675;
+      --line: #d9e0ea;
+      --accent: #116a7b;
+      --accent-soft: #e8f5f7;
+      --warn: #7a4b00;
+      --warn-soft: #fff5dc;
+      --code: #f1f4f8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.75;
+      font-size: 16px;
+    }
+
+    a {
+      color: var(--accent);
+      text-underline-offset: 0.18em;
+    }
+
+    .page {
+      width: min(100%, 920px);
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    header {
+      padding: 24px 0 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.8rem;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      margin: 12px 0 14px;
+      color: var(--text);
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .updated {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    nav {
+      margin: 18px 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    main {
+      padding-top: 20px;
+    }
+
+    section {
+      margin: 22px 0;
+      padding: 20px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+      line-height: 1.35;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 22px 0 10px;
+      font-size: 1.08rem;
+      line-height: 1.45;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul,
+    ol {
+      padding-left: 1.35rem;
+      margin: 8px 0 14px;
+    }
+
+    li {
+      margin: 5px 0;
+    }
+
+    .intro {
+      background: var(--accent-soft);
+      border-color: #b8dce2;
+    }
+
+    .prepare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .prepare-grid li {
+      margin: 0;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfcfe;
+    }
+
+    .task {
+      margin: 18px 0 0;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .task:first-of-type {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .checklist {
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .checklist li {
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 8px;
+      align-items: start;
+      margin: 8px 0;
+    }
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 0.35em;
+      accent-color: var(--accent);
+    }
+
+    .note {
+      padding: 12px 14px;
+      background: var(--warn-soft);
+      border-left: 4px solid #d69a2d;
+      color: var(--warn);
+      border-radius: 6px;
+    }
+
+    .links {
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .links li {
+      margin: 8px 0;
+    }
+
+    code,
+    pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    code {
+      padding: 0.1em 0.25em;
+      background: var(--code);
+      border-radius: 4px;
+      font-size: 0.92em;
+    }
+
+    pre {
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 12px 0 16px;
+      padding: 14px;
+      background: var(--code);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      line-height: 1.6;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+
+    table {
+      width: 100%;
+      min-width: 680px;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    th,
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: #eef3f8;
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    details {
+      margin: 12px 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfcfe;
+    }
+
+    summary {
+      cursor: pointer;
+      padding: 12px 14px;
+      font-weight: 700;
+    }
+
+    details > div {
+      padding: 0 14px 14px;
+    }
+
+    footer {
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        font-size: 15px;
+      }
+
+      .page {
+        padding: 18px 12px 40px;
+      }
+
+      section {
+        padding: 16px;
+      }
+
+      h1 {
+        font-size: 1.45rem;
+      }
+
+      h2 {
+        font-size: 1.2rem;
+      }
+
+      nav a {
+        width: 100%;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .page {
+        width: 100%;
+        padding: 0;
+      }
+
+      section,
+      nav a {
+        border-color: #bbb;
+      }
+
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>医学研究の rationale 構築ハンズオン</h1>
+      <p class="lead">このハンズオンでは、LLM（AI）と対話しつつ研究疑問を PECO で整理し、AI に「rationale を書かせる」のではなく、AI と文献管理ツールを使って「rationale の材料を整理する」ことを目指します。Deep Research は関連論文の候補を集める役割、Paperpile は文献と PDF を管理する役割を持ちます。NotebookLM を用いて集めた文献を整理し、これらの知見を踏まえた対話を通して研究の rationale をブラッシュアップします。</p>
+      <p class="subtitle">事前準備ガイド</p>
+      <p class="updated">最終更新: 2026-06-20</p>
+      <nav aria-label="ページ内ナビゲーション">
+        <a href="#overview">当日の全体像</a>
+        <a href="#preparation">前日までの準備</a>
+        <a href="#cost">費用負担</a>
+        <a href="#final-check">当日確認</a>
+        <a href="#references">参考リンク</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro" id="about">
+        <h2>この資料について</h2>
+        <p>この資料は、医学研究の rationale を組み立てるハンズオンで使うアプリケーション（Deep Research、Paperpile、Google Drive、NotebookLM）について、事前に行う準備作業をまとめたものです。</p>
+        <p>単なる持ち物確認ではなく、研究疑問を整理し、各アプリケーションにログインし、必要な設定を済ませ、PDF を Google Drive に同期できる状態まで整えておくことを目的とします。設定の細かい点はまずググるか AI に聞いてください。大抵は解決するはずですが、それでも不明な点があれば多田まで問い合わせてください。</p>
+      </section>
+
+      <section id="items">
+        <h2>まず準備するもの</h2>
+        <ul class="prepare-grid">
+          <li>自分のノート PC</li>
+          <li>Google アカウント</li>
+          <li>Google Chrome</li>
+          <li>Deep Research / Research を使える Web 上の AI アプリ</li>
+          <li>Paperpile</li>
+          <li>Paperpile Chrome extension</li>
+          <li>Google Drive</li>
+          <li>NotebookLM</li>
+          <li>自分の研究疑問</li>
+        </ul>
+        <p>研究疑問は、現在なんとなくやってみたいと考えているもので構いません。まだ明確になっていなくても、対象となる患者や疾患、評価したい介入・曝露・診断法、アウトカムなどがふわっと浮かんでいる段階で十分です。この後の作業で明確にしていきます。</p>
+      </section>
+
+      <section id="overview">
+        <h2>当日の全体像</h2>
+        <ol>
+          <li>LLM（ChatGPT、Gemini、Claude のいずれか）と対話しながら研究疑問を明確化する。</li>
+          <li>ChatGPT、Gemini、Claude のいずれかの Deep Research / Research 機能で、研究疑問に関連する論文を調べる。</li>
+          <li>PMIDで書誌情報をPaperpileにまとめて取り込む。</li>
+          <li>Paperpileで論文のPDFをGoogle Driveにまとめてダウンロードする。</li>
+          <li>Google Drive上の PDF を NotebookLM にソースとして追加し、賢い library を作る。</li>
+          <li>NotebookLM上で、rationale の骨格を作る。</li>
+        </ol>
+        <p class="note">AI が出したまとめや文献リストをそのまま鵜呑みにしないでください。文献が実在することを確認し、原文 PDF を入手した上で、それらに基づいて回答する NotebookLM の環境で背景知識を整理します。</p>
+      </section>
+
+      <section id="preparation">
+        <h2>前日までに行う準備作業</h2>
+
+        <div class="task" id="peco">
+          <h3>1. 自分の研究疑問を PECO で構造化する</h3>
+          <p>ハンズオンでは、最初に自分の研究疑問を PECO で構造化します。PECO は、研究疑問を文献検索や rationale 作成に使いやすい形へ整理するために用います。</p>
+          <ul class="checklist">
+            <li><input type="checkbox"><span>PECO のスライドを参考に、自分の研究疑問を PECO で構造化している。</span></li>
+          </ul>
+          <ul class="links">
+            <li><a href="https://drive.google.com/file/d/1gnD0NhxH63FRvlnvD0pj2QE6srcniCr7/view?usp=sharing" target="_blank" rel="noopener">PECO のスライドを開く</a></li>
+          </ul>
+          <p>ChatGPT などの LLM に、次のように相談して手伝ってもらっても構いません。</p>
+          <pre>あなたは疫学、臨床研究のデザインをサポートします。
+以下の研究疑問を PECO の形式に落とし込んでください。
+複数の PECO が考えられるときは、それぞれの疫学的な長所、短所を挙げ、どちらにするか私に確認してください。
+
+以下、研究疑問:</pre>
+        </div>
+
+        <div class="task" id="google-account">
+          <h3>2. Google アカウント</h3>
+          <p>Google アカウントは、Paperpile、Google Drive、NotebookLM の中心になります。ハンズオンでは同じ Google アカウントでログインしておきます。</p>
+          <ul class="checklist">
+            <li><input type="checkbox"><span>Google Drive を開ける。</span></li>
+            <li><input type="checkbox"><span>Google Drive の空き容量が十分にある。</span></li>
+            <li><input type="checkbox"><span>Google アカウントには最大15GBの無料クラウドストレージがある。ただし、Google Drive、Gmail、Google Photos で共有されるため、空き容量を事前に確認する。</span></li>
+          </ul>
+          <p>無料枠を超える場合は、Google One などの有料ストレージ追加が必要になることがあります。</p>
+        </div>
+
+        <div class="task" id="chrome">
+          <h3>3. Google Chrome</h3>
+          <p>Paperpile への論文の取り込みには Chrome 拡張機能が便利なので、Web ブラウザは Chrome に統一します。</p>
+          <ul class="checklist">
+            <li><input type="checkbox"><span>Chrome がインストールされている。</span></li>
+            <li><input type="checkbox"><span>Chrome で Google アカウントにログインしている。</span></li>
+            <li><input type="checkbox"><span>拡張機能のインストールが禁止されていない。</span></li>
+          </ul>
+          <p>インストール先:</p>
+          <ul>
+            <li>Windows: <a href="https://www.google.com/chrome/?platform=win64" target="_blank" rel="noopener">Google Chrome for Windows</a></li>
+            <li>Mac: <a href="https://www.google.com/chrome/?platform=mac" target="_blank" rel="noopener">Google Chrome for Mac</a></li>
+          </ul>
+          <p>拡張機能が使えることの確認方法:</p>
+          <ol>
+            <li>Chrome のアドレスバーに <code>chrome://extensions/</code> と入力して開く。</li>
+            <li>拡張機能の画面が開けることを確認する。</li>
+          </ol>
+          <p class="note">大学や病院から貸与された PC では、管理ポリシーにより拡張機能の追加・有効化が制限されている場合があるので自分の PC を推奨します。</p>
+        </div>
+
+        <div class="task" id="deep-research">
+          <h3>4. Deep Research を使う Web 上の AI アプリ</h3>
+          <p>Deep Research は、研究テーマに関連する論文を Web 上から自動で調べ、引用付きのレポートにまとめる AI の機能です。ハンズオンでは、ここから関連論文と PMID の候補を集めます。</p>
+          <p>ChatGPT、Gemini、Claude の3つのうち、どれか1つを当日使える状態にします。いずれも Chrome から Web 版にアクセスできればよく、PC に専用アプリをインストールする必要はありません。普段課金しているものがあればそれで構いません。課金していない場合は、ChatGPT か Gemini の無料版でも構いませんが、軽量なモデルに制限されると hallucination が生じやすいので注意してください（存在しない論文を引用することがあります）。</p>
+          <ul class="checklist">
+            <li><input type="checkbox"><span>選んだサービス（ChatGPT、Gemini、Claude のいずれか）にログインできる。</span></li>
+            <li><input type="checkbox"><span>Deep Research / Research が選べることを確認している。</span></li>
+          </ul>
+          <p>当日は、PECO で整理した研究疑問をもとに Deep Research / Research へ調査を依頼し、関連論文と PMID を集めます。</p>
+        </div>
+
+        <div class="task" id="paperpile">
+          <h3>5. Paperpile</h3>
+          <p>Paperpile は、文献情報と PDF を一元管理する文献管理ソフトです。PMID から文献情報をまとめて取り込み、一括して PDF をダウンロードし、Google Drive に同期するために使います。</p>
+          <p>アクセス先・インストール先:</p>
+          <ul>
+            <li>本体（Web アプリ。ブラウザで利用し、インストールは不要）: <a href="https://paperpile.com/" target="_blank" rel="noopener">Paperpile</a></li>
+            <li>Chrome 拡張機能: <a href="https://chromewebstore.google.com/detail/paperpile-extension/bomfdkbfpdhijjbeoicnfhjbdhncfhig" target="_blank" rel="noopener">Paperpile Chrome extension</a></li>
+          </ul>
+          <ul class="checklist">
+            <li><input type="checkbox"><span>Paperpile に Google アカウントでログインできる。</span></li>
+            <li><input type="checkbox"><span>Paperpile のライブラリ画面を開ける。</span></li>
+            <li><input type="checkbox"><span>Paperpile Chrome extension をインストールしている。</span></li>
+            <li><input type="checkbox"><span>Chrome のツールバーに Paperpile ボタンをピン留めしている。</span></li>
+            <li><input type="checkbox"><span>Paperpile の左下の名前をクリックし、<code>Settings &gt; Data and files</code> で Google Drive sync をオンにしている。</span></li>
+            <li><input type="checkbox"><span>テスト用に1本の論文を Paperpile に追加し、PDF が Drive に同期されることを確認した。</span></li>
+          </ul>
+        </div>
+
+        <div class="task" id="notebooklm">
+          <h3>6. NotebookLM</h3>
+          <p>NotebookLM は、参照させたソースの内容に基づいて回答し、一般的な LLM と異なり hallucination を抑制することができます。取得した論文 PDF 群を読み込ませ、研究目的に応じて関連文献を整理しながら、rationale を対話的に作るために使います（Introduction も書けます）。</p>
+          <ul class="checklist">
+            <li><input type="checkbox"><span><a href="https://notebooklm.google.com/" target="_blank" rel="noopener">NotebookLM</a> を開ける。</span></li>
+            <li><input type="checkbox"><span>新しい notebook を作成できる。</span></li>
+            <li><input type="checkbox"><span><code>Add source</code> から Google Drive の PDF を選べる。</span></li>
+            <li><input type="checkbox"><span>Paperpile の PDF が Google Drive 上で見える。</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="cost">
+        <h2>費用負担の目安</h2>
+        <p>このハンズオンでは、すでに各サービスを利用できる参加者は追加費用なしで進められる場合があります。ただし、無料枠や試用期間を超える場合、参加者本人に費用が発生する可能性があります。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>アプリ</th>
+                <th>費用負担の考え方</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Google アカウント / Google Drive</td>
+                <td>Google アカウントには最大15GBの無料ストレージがあります。Drive、Gmail、Photos で共有されるため、PDF を多数保存する場合は空き容量を確認します。容量不足時は Google One などの有料プランが必要になることがあります。</td>
+              </tr>
+              <tr>
+                <td>Paperpile</td>
+                <td>30日間の無料試用があります。試用期間後も継続利用する場合は有料契約が必要です。学生、教職員、研究者などは academic discount の対象になる場合があります。</td>
+              </tr>
+              <tr>
+                <td>NotebookLM</td>
+                <td>無料で使える範囲があります。より多いソース数、NotebookLM の高い利用上限、追加機能を使う場合は Google AI Pro / Ultra などの有料プランが必要になる場合があります。</td>
+              </tr>
+              <tr>
+                <td>ChatGPT Deep Research</td>
+                <td>無料または有料プランで利用できる範囲が異なります。Deep Research を十分に使うには、Plus / Pro / Business などの有料プランが必要になる場合があります。</td>
+              </tr>
+              <tr>
+                <td>Gemini Deep Research</td>
+                <td>無料で使える範囲があります。利用上限を増やす場合や追加機能を使う場合は Google AI Plus / Pro / Ultra などの有料プランが必要になる場合があります。</td>
+              </tr>
+              <tr>
+                <td>Claude Research</td>
+                <td>Claude の無料プランでも Web search などは使えますが、Research 機能は Pro 以上の有料プランで提供されます。Claude を使う場合は、事前に自分のプランで <code>Research</code> が選べるか確認します。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="final-check">
+        <h2>当日持参・最終確認</h2>
+        <p>準備するものの詳細は冒頭の「まず準備するもの」と各準備作業の項目にまとめています。当日は、特に次の点を確認してください。</p>
+        <ul class="checklist">
+          <li><input type="checkbox"><span>自分のノート PC と電源アダプタを持参する。</span></li>
+          <li><input type="checkbox"><span>Google アカウントのログイン情報が分かる。</span></li>
+          <li><input type="checkbox"><span>2段階認証に使うスマートフォンを持参する。</span></li>
+          <li><input type="checkbox"><span>PECO で定式化した研究疑問のメモを開ける。</span></li>
+        </ul>
+      </section>
+
+      <section id="references">
+        <h2>参考リンク</h2>
+        <ul>
+          <li><a href="https://help.openai.com/en/articles/10500283-deep-research-faq" target="_blank" rel="noopener">OpenAI Help: Deep research in ChatGPT</a></li>
+          <li><a href="https://blog.google/products-and-platforms/products/gemini/google-gemini-deep-research/" target="_blank" rel="noopener">Google Blog: Try Deep Research in Gemini</a></li>
+          <li><a href="https://claude.com/blog/research" target="_blank" rel="noopener">Anthropic Blog: Claude takes research to new places</a></li>
+          <li><a href="https://paperpile.com/h/get-started-web/" target="_blank" rel="noopener">Paperpile Help: Get started with Paperpile on the web</a></li>
+          <li><a href="https://paperpile.com/h/chrome-extension/" target="_blank" rel="noopener">Paperpile Help: Install and use the Chrome extension</a></li>
+          <li><a href="https://paperpile.com/h/find-download-pdfs/" target="_blank" rel="noopener">Paperpile Help: Find and download PDFs automatically</a></li>
+          <li><a href="https://paperpile.com/h/sync-google-drive/" target="_blank" rel="noopener">Paperpile Help: Sync with Google Drive</a></li>
+          <li><a href="https://support.google.com/notebooklm/answer/16206563" target="_blank" rel="noopener">NotebookLM Help: Create a notebook</a></li>
+          <li><a href="https://support.google.com/notebooklm/answer/16215270" target="_blank" rel="noopener">NotebookLM Help: Add or discover new sources</a></li>
+          <li><a href="https://support.google.com/notebooklm/answer/17004255" target="_blank" rel="noopener">NotebookLM Help: Privacy and Terms of Use</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>医学研究の rationale 構築ハンズオン 事前準備ガイド</p>
+    </footer>
+  </div>
+</body>
+</html>
