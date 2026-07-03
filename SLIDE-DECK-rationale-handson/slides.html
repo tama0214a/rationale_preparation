@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>医学研究の rationale 構築ハンズオン</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#29ABE2;
+  --secondary:#A8DCF0;
+  --bg:#FFFFFF;
+  --accent:#111111;
+  --text:#1A1A1A;
+  --muted:#666;
+  --line:#E0E0E0;
+  --panel-border:#CDD8E3;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:"Noto Sans JP",sans-serif;
+  color:var(--text);
+  background:#4a5568;
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:24px;
+}
+
+/* ---------- Slide base ---------- */
+.slide{
+  position:relative;
+  width:960px;
+  height:540px;
+  background:var(--bg);
+  overflow:hidden;
+  box-shadow:0 8px 30px rgba(0,0,0,.35);
+  flex-shrink:0;
+}
+
+/* ---------- Decorative blobs (frame) ---------- */
+.blob{position:absolute;border-radius:50% 46% 54% 48%/48% 52% 48% 52%;filter:blur(1px);z-index:0;}
+.blob-tl{
+  width:340px;height:300px;
+  top:-150px;left:-120px;
+  background:radial-gradient(circle at 40% 40%,var(--primary),var(--secondary));
+  opacity:.55;
+}
+.blob-r{
+  width:300px;height:420px;
+  top:110px;right:-170px;
+  background:radial-gradient(circle at 40% 40%,var(--secondary),var(--primary));
+  opacity:.45;
+  border-radius:52% 48% 46% 54%/54% 46% 54% 46%;
+}
+.blob-bl{
+  width:220px;height:200px;
+  bottom:-110px;left:-80px;
+  background:radial-gradient(circle at 40% 40%,var(--secondary),var(--primary));
+  opacity:.30;
+}
+
+/* ---------- Title area (dotted bracket) ---------- */
+.title-area{
+  position:relative;z-index:2;
+  text-align:center;
+  padding:26px 60px 6px;
+  font-size:20px;font-weight:700;color:var(--accent);
+  letter-spacing:.02em;
+  display:flex;align-items:center;justify-content:center;gap:14px;
+}
+.title-area .dots{flex:1;border-top:2px dotted var(--primary);height:0;max-width:150px;}
+.title-area .bracket{white-space:nowrap;}
+
+/* ---------- Inner panel ---------- */
+.panel{
+  position:relative;z-index:2;
+  border:1.5px solid var(--panel-border);
+  border-radius:3px;
+  background:rgba(255,255,255,.92);
+  margin:0 60px 20px;
+  padding:22px 32px;
+  height:412px;
+  overflow:hidden;
+}
+
+/* ---------- Numbered badge ---------- */
+.badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:50%;
+  background:var(--accent);color:#fff;font-size:13px;font-weight:700;flex-shrink:0;
+}
+
+/* =========================================================
+   Slide 1 — cover
+   ========================================================= */
+.cover{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+.cover .kicker{z-index:2;color:var(--primary);font-weight:700;letter-spacing:.18em;font-size:14px;margin-bottom:22px;}
+.cover h1{z-index:2;font-size:52px;font-weight:900;line-height:1.28;color:var(--accent);}
+.cover .sub{z-index:2;font-size:20px;color:var(--muted);margin-top:22px;font-weight:500;}
+.cover .rule{z-index:2;width:64px;height:3px;background:var(--primary);margin:30px auto 0;}
+.cover .meta{z-index:2;font-size:14px;color:#888;margin-top:22px;line-height:1.9;}
+
+/* =========================================================
+   Slide 2 — agenda
+   ========================================================= */
+.agenda-head{position:relative;z-index:2;padding:44px 70px 10px;}
+.agenda-head .label{color:var(--primary);font-weight:700;letter-spacing:.16em;font-size:14px;}
+.agenda-head h1{font-size:44px;font-weight:900;color:var(--accent);margin-top:8px;}
+.agenda-list{position:relative;z-index:2;padding:6px 80px;}
+.agenda-row{display:flex;align-items:center;gap:24px;padding:22px 0;border-bottom:1px solid #EDF2F6;}
+.agenda-row .num{font-size:44px;font-weight:900;color:var(--secondary);line-height:1;min-width:66px;}
+.agenda-row .bar{width:2px;height:44px;background:var(--primary);}
+.agenda-row .txt{font-size:19px;color:var(--text);font-weight:500;line-height:1.5;}
+
+/* =========================================================
+   Slide 3/8/12 — section divider
+   ========================================================= */
+.section{display:flex;align-items:center;padding-left:110px;}
+.section .accent{position:absolute;left:70px;top:150px;bottom:150px;width:6px;background:var(--primary);z-index:2;border-radius:3px;}
+.section .num{z-index:2;font-size:72px;font-weight:900;color:var(--secondary);line-height:1;}
+.section h1{z-index:2;font-size:40px;font-weight:900;color:var(--accent);margin-top:10px;line-height:1.3;max-width:640px;}
+.section .sub{z-index:2;font-size:19px;color:var(--muted);margin-top:16px;font-weight:500;}
+
+/* =========================================================
+   two-section-stacked-text
+   ========================================================= */
+.stack{display:flex;flex-direction:column;height:100%;}
+.stack .sec{flex:1;display:flex;flex-direction:column;justify-content:center;}
+.stack .sec.top{border-bottom:1px solid var(--line);padding-bottom:14px;}
+.stack .sec.bot{padding-top:14px;}
+.stack h2{font-size:17px;font-weight:700;color:#222;border-left:4px solid var(--primary);padding-left:12px;margin-bottom:12px;line-height:1.4;}
+.stack p{font-size:14.5px;color:#444;line-height:1.85;}
+.stack ol{list-style:none;counter-reset:s;margin-top:6px;}
+.stack ol li{counter-increment:s;font-size:14px;color:#444;line-height:1.7;padding:5px 0 5px 34px;position:relative;}
+.stack ol li::before{content:counter(s);position:absolute;left:0;top:6px;width:22px;height:22px;background:var(--accent);color:#fff;border-radius:50%;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.stack .arrow{color:var(--primary);font-weight:700;}
+.stack .hl{background:linear-gradient(transparent 60%,var(--secondary) 60%);font-weight:700;}
+.promptbox{background:#F4F9FD;border:1px solid var(--panel-border);border-left:4px solid var(--primary);border-radius:4px;padding:11px 15px;font-size:13px;color:#333;line-height:1.7;}
+.promptbox .plabel{display:inline-block;font-size:10px;font-weight:700;color:#fff;background:var(--primary);border-radius:3px;padding:1px 7px;margin-bottom:7px;letter-spacing:.05em;}
+.collist{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:5px 24px;margin-top:8px;}
+.collist li{font-size:12.5px;color:#444;line-height:1.5;padding-left:15px;position:relative;}
+.collist li::before{content:"●";position:absolute;left:0;color:var(--primary);font-size:9px;top:4px;}
+.colgroups{display:grid;grid-template-columns:0.9fr 1.1fr;gap:20px;margin-top:8px;}
+.colgroup{border:1px solid var(--panel-border);border-radius:6px;padding:10px 14px 8px;}
+.colgroup .glabel{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--primary);border-radius:3px;padding:2px 10px;margin-bottom:8px;}
+.colgroup ul{list-style:none;}
+.colgroup li{font-size:12.5px;color:#444;line-height:1.5;padding:2.5px 0 2.5px 15px;position:relative;}
+.colgroup li::before{content:"●";position:absolute;left:0;color:var(--primary);font-size:9px;top:6px;}
+.colgroup li .sub{color:#777;font-size:11.5px;}
+.ragflow{display:flex;align-items:stretch;gap:6px;margin:8px 0 2px;}
+.ragchip{flex:1;background:#F4F9FD;border:1px solid var(--panel-border);border-radius:6px;padding:9px 6px;text-align:center;font-size:11.5px;color:#333;line-height:1.4;display:flex;align-items:center;justify-content:center;}
+.ragchip.hl{background:var(--primary);color:#fff;border-color:var(--primary);font-weight:700;}
+.ragarrow{display:flex;align-items:center;color:var(--primary);font-weight:700;font-size:13px;}
+.corpusbox{flex:1;border-radius:6px;padding:9px 13px;font-size:12px;line-height:1.5;}
+.corpusbox.bad{background:#F6F7F8;border:1px solid #D5DBDF;color:#666;}
+.corpusbox.good{background:#EFF9FE;border:1px solid var(--primary);color:#333;}
+
+/* =========================================================
+   chart-with-callout
+   ========================================================= */
+.cwc{display:flex;flex-direction:column;height:100%;}
+.cwc .lead{font-size:14.5px;color:#444;line-height:1.8;margin-bottom:18px;}
+.cwc .row{display:flex;gap:26px;flex:1;align-items:center;}
+.cwc .chart{width:58%;display:flex;align-items:center;justify-content:center;gap:22px;}
+.donut{width:180px;height:180px;border-radius:50%;
+  background:conic-gradient(var(--primary) 0 74%,var(--secondary) 74% 100%);
+  display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;}
+.donut::after{content:"";width:96px;height:96px;background:#fff;border-radius:50%;}
+.legend{font-size:13px;line-height:1.7;color:#444;}
+.legend .k{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:middle;}
+.legend .big{font-weight:700;color:#222;}
+.callout{width:42%;border:2px solid var(--primary);border-radius:8px;background:#F2FaFe;padding:18px 20px;font-size:14px;color:#333;line-height:1.75;position:relative;}
+.callout::before{content:"!";position:absolute;top:-16px;left:20px;width:30px;height:30px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;}
+.callout b{color:var(--primary);}
+.datawrap{width:58%;}
+.dt{width:100%;border-collapse:collapse;font-size:12px;}
+.dt th{background:var(--primary);color:#fff;font-weight:700;padding:6px 8px;text-align:center;font-size:11px;line-height:1.25;}
+.dt td{padding:5px 8px;border-bottom:1px solid #EAF0F4;text-align:center;color:#444;}
+.dt td:first-child{text-align:left;font-weight:500;color:#222;}
+.dt .oa{color:var(--primary);font-weight:700;}
+.dt tbody tr:nth-child(odd){background:#F6FBFE;}
+.dt tbody tr.worst{background:#FDECEC;}
+.dt tbody tr.baseline td{border-top:2.5px solid var(--accent);background:#EEF1F4;font-weight:700;color:#222;padding-top:7px;padding-bottom:7px;}
+.dt tbody tr.baseline td:first-child{color:#222;}
+.dt tbody tr.baseline .oa{color:#222;}
+.dt .tag{display:inline-block;font-size:9.5px;font-weight:700;color:#fff;background:var(--accent);border-radius:3px;padding:1px 5px;margin-left:6px;vertical-align:middle;}
+.src{font-size:10px;color:#999;margin-top:8px;line-height:1.5;}
+
+/* =========================================================
+   vertical-step-flow
+   ========================================================= */
+.flow{display:flex;flex-direction:column;justify-content:center;height:100%;gap:2px;}
+.step{display:flex;align-items:stretch;gap:0;}
+.step .lbl{background:var(--primary);color:#fff;font-weight:700;font-size:13px;min-width:82px;display:flex;align-items:center;justify-content:center;border-radius:6px 0 0 6px;}
+.step.last .lbl{background:var(--accent);}
+.step .body{flex:1;border:1.5px solid var(--panel-border);border-left:none;border-radius:0 6px 6px 0;padding:9px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;}
+.step.last .body{border-color:var(--accent);background:#FafcfE;}
+.step .body .t{font-size:14px;color:#333;font-weight:500;line-height:1.4;}
+.step .tool{font-size:12px;color:var(--primary);font-weight:700;white-space:nowrap;}
+.step.last .tool{color:var(--accent);}
+.connector{text-align:center;color:var(--secondary);font-size:15px;line-height:.9;height:14px;}
+
+/* =========================================================
+   icon-left-text-list
+   ========================================================= */
+.iconlist{display:flex;flex-direction:column;justify-content:center;height:100%;}
+.iconrow{display:flex;align-items:center;gap:22px;padding:16px 4px;border-bottom:1px solid #EDF2F6;}
+.iconrow:last-child{border-bottom:none;}
+.iconrow .ic{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;color:#fff;}
+.iconrow .tb h2{font-size:17px;font-weight:700;color:var(--primary);margin-bottom:4px;}
+.iconrow .tb p{font-size:14px;color:#555;line-height:1.6;}
+
+/* =========================================================
+   three-column-icon-card
+   ========================================================= */
+.tcc{display:flex;flex-direction:column;height:100%;}
+.tcc .lead{font-size:13.5px;color:#444;line-height:1.75;margin-bottom:16px;}
+.tcc .cards{display:flex;gap:16px;flex:1;}
+.card{flex:1;border:1.5px solid var(--panel-border);border-radius:8px;padding:16px 15px;display:flex;flex-direction:column;background:#fff;}
+.card .cic{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:12px;color:#fff;}
+.card h2{font-size:14.5px;font-weight:700;color:var(--primary);margin-bottom:8px;line-height:1.4;}
+.card p{font-size:12.5px;color:#555;line-height:1.65;}
+
+/* =========================================================
+   two-col-icon-list-comparison
+   ========================================================= */
+.cmp{display:flex;flex-direction:column;height:100%;}
+.cmp .lead{font-size:13.5px;color:#444;line-height:1.7;text-align:center;margin-bottom:16px;}
+.cmp .cols{display:flex;gap:18px;flex:1;align-items:stretch;}
+.cmp .col{flex:1;border-radius:10px;padding:16px 18px;}
+.cmp .col.good{background:#EFF9FE;border:1.5px solid var(--primary);}
+.cmp .col.bad{background:#F6F7F8;border:1.5px solid #D5DBDF;}
+.cmp .col h2{text-align:center;font-size:16px;font-weight:700;margin-bottom:12px;}
+.cmp .col.good h2{color:var(--primary);}
+.cmp .col.bad h2{color:#888;}
+.cmp .col li{list-style:none;display:flex;align-items:flex-start;gap:10px;font-size:13.5px;color:#444;line-height:1.55;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.05);}
+.cmp .col li:last-child{border-bottom:none;}
+.cmp .col.good li .m{color:var(--primary);font-weight:900;}
+.cmp .col.bad li .m{color:#c05;font-weight:900;}
+
+/* =========================================================
+   summary-three-points
+   ========================================================= */
+.summary{display:flex;flex-direction:column;justify-content:center;height:100%;padding:0 30px;}
+.summary .slabel{color:#999;font-size:12px;letter-spacing:.12em;font-weight:700;margin-bottom:12px;}
+.spoint{display:flex;align-items:flex-start;gap:20px;padding:16px 0;border-bottom:1px solid #F0F0F0;}
+.spoint .chk{width:30px;height:30px;border:2px solid var(--primary);color:var(--primary);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;flex-shrink:0;}
+.spoint .st{font-size:16px;font-weight:700;color:#333;line-height:1.45;}
+.spoint .sb{font-size:12.5px;font-weight:400;color:#666;line-height:1.55;margin-top:4px;}
+
+/* =========================================================
+   Slide 19 — closing
+   ========================================================= */
+.closing{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+.closing .rule{z-index:2;width:48px;height:2px;background:var(--primary);margin-bottom:26px;}
+.closing .main{z-index:2;font-size:30px;font-weight:900;color:#333;}
+.closing .en{z-index:2;font-size:14px;color:#999;margin-top:12px;}
+.closing .div{z-index:2;width:320px;height:1px;background:#EEE;margin:26px 0;}
+.closing .who{z-index:2;font-size:15px;color:#555;line-height:1.9;}
+.closing .contact{z-index:2;font-size:12px;color:#888;margin-top:8px;}
+
+.pagenum{position:absolute;bottom:10px;right:16px;font-size:11px;color:#B8C4CE;z-index:3;}
+
+@media print{
+  body{background:#fff;padding:0;gap:0;}
+  .slide{box-shadow:none;page-break-after:always;margin:0;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ Slide 1 — 表紙 ============ -->
+<section class="slide cover">
+  <div class="blob blob-tl"></div>
+  <div class="blob blob-r"></div>
+  <div class="blob blob-bl"></div>
+  <div class="kicker">HANDS-ON WORKSHOP</div>
+  <h1>医学研究の rationale 構築<br>ハンズオン</h1>
+  <div class="sub">AIで先行研究（背景知識）を整理し、研究案を明確化する</div>
+  <div class="rule"></div>
+  <div class="meta">多田昌史　名古屋市立大学医学部附属東部医療センター<br>2026/7/8</div>
+  <div class="pagenum">1 / 22</div>
+</section>
+
+<!-- ============ Slide 2 — アジェンダ ============ -->
+<section class="slide">
+  <div class="blob blob-tl"></div>
+  <div class="blob blob-r"></div>
+  <div class="agenda-head">
+    <div class="label">AGENDA</div>
+    <h1>この時間の目標と流れ</h1>
+  </div>
+  <div class="agenda-list">
+    <div class="agenda-row">
+      <div class="num">01</div><div class="bar"></div>
+      <div class="txt">生成AIの正しい使い方と落とし穴（ハルシネーション）を知る</div>
+    </div>
+    <div class="agenda-row">
+      <div class="num">02</div><div class="bar"></div>
+      <div class="txt">Deep Research → Paperpile → NotebookLM で先行研究（背景知識）を整理し、研究疑問（RQ）を明確化する流れを体験する</div>
+    </div>
+  </div>
+  <div class="pagenum">2 / 22</div>
+</section>
+
+<!-- ============ Slide 3 — 章区切り Part1 ============ -->
+<section class="slide section">
+  <div class="blob blob-tl"></div>
+  <div class="blob blob-r"></div>
+  <div class="accent"></div>
+  <div>
+    <div class="num">01</div>
+    <h1>なぜAIの「一発回答」を<br>鵜呑みにできないのか</h1>
+    <div class="sub">生成AIの落とし穴を知る</div>
+  </div>
+  <div class="pagenum">3 / 22</div>
+</section>
+
+<!-- ============ Slide 4 — 一発回答をやってみると ============ -->
+<section class="slide">
+  <div class="blob blob-tl"></div>
+  <div class="blob blob-r"></div>
+  <div class="title-area"><span class="dots"></span><span class="bracket">[ 「一発回答」をやってみると？ ]</span><span class="dots"></span></div>
+  <div class="panel">
+    <div class="stack">
+      <div class="sec top">
+        <h2>やってみよう ― AIに「この分野で分かっていること」を一発でまとめさせる</h2>
+        <p>研究テーマを渡して「先行研究をまとめて」と頼むと、一見それっぽい背景知識の要約と引用文献リストが返ってくる。</p>
+      </div>
+      <div class="sec bot">
+        <h2>しかし引用を1件ずつ確認すると…</h2>
+        <ol>
+          <li>実在するはずの論文／該当する論文が見つからない（存在しない）</li>
+          <li>DOIが別の論文を指す</li>
+          <li>論文は実在するが、要約・主張がその論文の内容と異なる（言っていないことを言ったことにする）</li>
+          <li><span class="hl">＝ ハルシネーション</span>（もっともらしい嘘が混ざる）</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <div class="pagenum">4 / 22</div>
+</section>
+
+<!-- ============ Slide 5 — だから鵜呑みにできない ============ -->
+<section class="slide">
+  <div class="blob blob-tl"></div>
+  <div class="blob blob-r"></div>
+  <div class="title-area"><span class="dots"></span><span class="bracket">[ だから鵜呑みにできない ]</span><span class="dots"></span></div>
+  <div class="panel">
+    <div class="cwc">
+      <div class="lead">AIのまとめをそのまま信じると、<b>存在しない・全文を入手していない・読んでいない・吟味していない</b>論文を「先行研究」として研究案の土台にしてしまう。実際に主要モデルの引用を監査すると、引用の大半がオープンアクセスに偏り、ハルシネーションも一定割合で混ざる。</div>
+      <div class="row">
+        <div class="datawrap">
+          <table class="dt">
+            <thead><tr><th>モデル</th><th>ハルシ<br>ネーション率</th><th>OA率</th></tr></thead>
+            <tbody>
+              <tr><td>GPT-5-mini</td><td>11.4%</td><td class="oa">91.8%</td></tr>
+              <tr><td>DeepSeek-v3.1</td><td>28.9%</td><td class="oa">85.8%</td></tr>
+              <tr><td>Llama4-maverick</td><td>33.5%</td><td class="oa">86.5%</td></tr>
+              <tr><td>GPT-4o-mini</td><td>45.3%</td><td class="oa">77.5%</td></tr>
+              <tr class="worst"><td>Haiku-4.5</td><td>56.8%</td><td class="oa">77.3%</td></tr>
+              <tr class="baseline"><td>実際の公開文献<span class="tag">基準</span></td><td>—</td><td class="oa">50〜55%</td></tr>
+            </tbody>
+          </table>
+          <div class="src">出典：cross-model audit（10モデル中の代表例）, arXiv:2603.03299 ／ 最下段は実際の公開文献に占めるOAの割合（基準値）</div>
+        </div>
+        <div class="callout">
+          引用の<b>77〜92%がOAに集中</b>（実際は約50〜55%）、さらに<b>11〜57%がハルシネーション</b>（存在しない・内容が食い違う）。
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pagenum">5 / 22</div>
+</section>
+
+<!-- ============ Slide 6 — 正しい手順：当日の全体像 ============ -->
+<section class="slide">
+  <div class="blob blob-tl"></div>
+  <div class="blob blob-r"></div>
+  <div class="title-area"><span class="dots"></span><span class="bracket">[ 本日の手順 ― 全体像 ]</span><span class="dots"></span></div>
+  <div class="panel" style="padding:12px 40px;">
+    <div class="flow">
+      <div class="step"><div class="lbl">STEP 1</div><div class="body"><span class="t">RQを具体化する（PECO＋研究計画）</span><span class="tool">関西風コンサルくん</span></div></div>
+      <div class="connector">▼</div>
+      <div class="step"><div class="lbl">STEP 2</div><div class="body"><span class="t">先行研究を集める</span><span class="tool">Deep Research</span></div></div>
+      <div class="connector">▼</div>
+      <div class="step"><div class="lbl">STEP 3</div><div class="body"><span class="t">PMID で Paperpile に取り込む（Google Drive と同期）</span><span class="tool">Paperpile</span></div></div>
+      <div class="connector">▼</div>
+      <div class="step"><div class="lbl">STEP 4</div><div class="body"><span class="t">論文PDFを一括ダウンロード＋購読論文は自分で入手する</span><span class="tool">Paperpile</span></div></div>
+      <div class="connector">▼</div>
+      <div class="step"><div class="lbl">STEP 5</div><div class="body"><span class="t">Google Drive から NotebookLM に取り込む</span><span class="tool">NotebookLM</span></div></div>
+      <div class="connector">▼</div>
+      <div class="step"><div class="lbl">STEP 6</div><div class="body"><span class="t">総説の引用文献も取り込み、ライブラリを補強</span><span class="tool">Paperpile / NotebookLM</span></div></div>
+      <div class="connector">▼</div>
+      <div class="step"><div class="lbl">STEP 7</div><div class="body"><span class="t">整理（表に）→ 特定（ギャップ・矛盾）→ 落とし込み（研究案を磨く）</span><span class="tool">NotebookLM</span></div></div>
+    </div>
+  </div>
+  <div class="pagenum">6 / 22</div>
+</section>
+
+<!-- ============ Slide 7 — STEP1 研究計画を具体化 ============ -->
+<section class="slide">
+  <div class="blob blob-tl"></div>
+  <div class="blob blob-r"></div>
+  <div class="title-area"><span class="dots"></span><span class="bracket">[ STEP1：研究計画を具体化する ]</span><span class="dots"></span></div>
+  <div class="panel">
+    <div class="stack">
+      <div class="sec top">
+        <h2>STEP1　研究計画を具体化する ― 関西風 臨床研究コンサルくん（GPTs）</h2>
+        <p>ふわっとしたRQを、研究計画にするのをサポートしてくれる対話型GPT。<b>PECOを具体的にするほど</b>、先行研究の検索範囲を絞り込みやすく、後の NotebookLM での対話（整理・特定・落とし込み）も正確になる。</p>
+      </div>
+      <div class="sec bot">
+        <h2>使い方</h2>
+        <ol>
+          <li>自分のRQ（まだ曖昧でOK）を渡す</li>
+          <li>AIと対話することで研究計画に必要な要素が引き出される</li>
+          <li>最後にサマリにまとめてくれる</li>
+        </ol>
+        <p style="margin-top:6px;font-size:12.5px;"><span class="arrow">▶</span> リンク：<a href="https://chatgpt.com/g/g-67d16c937a5c8191933b848fb633dd99-guan-xi-feng-lin-chuang-yan-jiu-konsarukun" target="_blank" rel="noopener noreferrer" style="color:var(--primary);">関西風 臨床研究コンサルくん（GPTs）</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="pagenum">7 / 22</div>
+</section>
+
+<!-- ============ Slide 8 — 章区切り ハンズオン1 ============ -->
+<section class="slide section">
+  <div class="blob blob-tl"></div>
+  <div class="blob blob-r"></div>
+  <div class="accent"></div>
+  <div>
+    <div class="num">02</div>
+    <h1>ハンズオン1<br>Deep Research で先行研究調査</h1>
+    <div class="sub">関連論文を集める</div>
+  </div>
+  <div class="pagenum">8 / 22</div>
+</section>
+
+<!-- ============ Slide 9 — プロンプトの型 ============ -->
+<section class="slide">
+  <div class="blob blob-tl"></div>
+  <div class="blob blob-r"></div>
+  <div class="title-area"><span class="dots"></span><span class="bracket">[ ハンズオン1：プロンプトの型 ]</span><span class="dots"></span></div>
+  <div class="panel">
+    <div class="stack">
+      <div class="sec top">
+        <h2>Deep Research を選ぶ</h2>
+        <p>ChatGPT / Gemini / Claude のいずれかで <b>Deep Research（Research）機能</b>を選択する。軽量モデルだと hallucination が増えやすいので注意する。</p>
+      </div>
+      <div class="sec bot">
+        <h2>プロンプトの型（文脈・目標・制約条件）</h2>
+        <ol>
+          <li><b>文脈</b>：このRQの rationale を構築したい</li>
+          <li><b>目標</b>：Rationale構築のための先行研究リストを作る</li>
+          <li><b>制約条件</b>：英語・査読済み医学論文・PubMed収載</li>
+        </ol>
+        <p style="margin-top:6px;font-size:13px;"><span class="arrow">▶ 出力：</span>PMID付きの先行研究リスト</p>
+      </div>
+    </div>
+  </div>
+  <div class="pagenum">9 / 22</div>
+</section>
+
+<!-- ============ Slide 10 — レポートを鵜呑みにしない ============ -->
+<section class="slide">
+  <div class="blob blob-tl"></div>
+  <div class="blob blob-r"></div>
+  <div class="title-area"><span class="dots"></span><span class="bracket">[ ハンズオン1：レポートを鵜呑みにしない ]</span><span class="dots"></span></div>
+  <div class="panel">
+    <div class="iconlist">
+      <div class="iconrow">
+        <div class="ic">🔍</div>
+        <div class="tb"><h2>レポートを鵜呑みにしない</h2><p>要点・主張は必ず事実確認する</p></div>
+      </div>
+      <div class="iconrow">
+        <div class="ic">📄</div>
+        <div class="tb"><h2>引用文献の実在を確認する</h2><p>リンクから原文に当たり、フルテキストを保存する</p></div>
+      </div>
+      <div class="iconrow">
+        <div class="ic">➕</div>
+        <div class="tb"><h2>オープンアクセス偏りを補う</h2><p>PubMed 検索などで重要な購読論文を補完する</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="pagenum">10 / 22</div>
+</section>
+
+<!-- ============ Slide 11 — 賢いライブラリにする ============ -->
+<section class="slide">
+  <div class="blob blob-tl"></div>
+  <div class="blob blob-r"></div>
+  <div class="title-area"><span class="dots"></span><span class="bracket">[ 論文を集めて「賢いライブラリ」にする ]</span><span class="dots"></span></div>
+  <div class="panel" style="padding:12px 40px;">
+    <div class="flow">
+      <div class="step"><div class="lbl">STEP 1</div><div class="body"><span class="t">Deep Research で得た PMID を Paperpile に取り込む</span><span class="tool">Paperpile</span></div></div>
+      <div class="connector">▼</div>
+      <div class="step"><div class="lbl">STEP 2</div><div class="body"><span class="t">Paperpile を Google Drive と同期する</span><span class="tool">Drive</span></div></div>
+      <div class="connector">▼</div>
+      <div class="step"><div class="lbl">STEP 3</div><div class="body"><span class="t">論文PDFを一括ダウンロード＋購読論文は自分で入手する</span><span class="tool">Paperpile</span></div></div>
+      <div class="connector">▼</div>
+      <div class="step"><div class="lbl">STEP 4</div><div class="body"><span class="t">Google Drive 上に論文PDFが集約される</span><span class="tool">Drive</span></div></div>
+      <div class="connector">▼</div>
+      <div class="step"><div class="lbl">STEP 5</div><div class="body"><span class="t">NotebookLM にソースとして取り込む</span><span class="tool">NotebookLM</span></div></div>
+      <div class="connector">▼</div>
+      <div class="step"><div class="lbl">STEP 6</div><div class="body"><span class="t">総説の引用文献も取り込み、ライブラリを補強 → 賢いライブラリの完成</span><span class="tool">Paperpile / NotebookLM</span></div></div>
+    </div>
+  </div>
+  <div class="pagenum">11 / 22</div>
+</section>
+
+<!-- ============ Slide 12 — 章区切り ハンズオン2 ============ -->
+<section class="slide section">
+  <div class="blob blob-tl"></div>
+  <div class="blob blob-r"></div>
+  <div class="accent"></div>
+  <div>
+    <div class="num">03</div>
+    <h1>ハンズオン2<br>NotebookLM で研究を磨く</h1>
+    <div class="sub">集めた論文だけを根拠に「整理 → 特定 → 落とし込み」</div>
+  </div>
+  <div class="pagenum">12 / 22</div>
+</section>
+
+<!-- ============ Slide 13 — 整理① 3つの抽出 ============ -->
+<section class="slide">
+  <div class="blob blob-tl"></div>
+  <div class="blob blob-r"></div>
+  <div class="title-area"><span class="dots"></span><span class="bracket">[ 整理①：知見を「表」に構造化する（3つの抽出） ]</span><span class="dots"></span></div>
+  <div class="panel">
+    <div class="tcc">
+      <div class="lead">相談の前に、取り込んだ論文を「出典付きの表」に整理する（＝背景知識の整理）。各表は出力後に「メモに保存」してソース化し、次の相談に使う。（最初に Audio Overview でコーパス全体をざっと把握してもよい）</div>
+      <div class="cards">
+        <div class="card">
+          <div class="cic">📚</div>
+          <h2>総説論文から</h2>
+          <p>ナラティブ／スコーピングレビューから「背景知見」と、それを支える「根拠論文」を抽出して表にする</p>
+        </div>
+        <div class="card">
+          <div class="cic">🧩</div>
+          <h2>ガイドライン論文から</h2>
+          <p>関連ガイドラインから、RQに関連する「背景知見」と、それを支える「根拠論文」を抽出して表にする</p>
+        </div>
+        <div class="card">
+          <div class="cic">📊</div>
+          <h2>同じPECOの先行研究から</h2>
+          <p>RQと同じPECOの先行研究について「書誌・研究デザイン・結果・結論・限界」を抽出して一覧にする</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pagenum">13 / 22</div>
+</section>
+
+<!-- ============ Slide 14 — 整理② 総説から引用文献を抽出 ============ -->
+<section class="slide">
+  <div class="blob blob-tl"></div>
+  <div class="blob blob-r"></div>
+  <div class="title-area"><span class="dots"></span><span class="bracket">[ 整理②：総説論文から引用文献を抽出する ]</span><span class="dots"></span></div>
+  <div class="panel">
+    <div class="stack">
+      <div class="sec top">
+        <h2>プロンプト ― 総説の引用文献をデータテーブル化</h2>
+        <div class="promptbox">
+          <span class="plabel">PROMPT</span>
+          このソースのうち<b>ナラティブレビュー論文・スコーピングレビュー論文</b>から、引用文献を<b>100件</b>抽出してデータテーブルを作成してください。列に以下の項目を配置し、行に各論文を配置してください。
+        </div>
+      </div>
+      <div class="sec bot">
+        <h2>列に配置する項目</h2>
+        <div class="colgroups">
+          <div class="colgroup">
+            <span class="glabel">知見</span>
+            <ul>
+              <li>知見</li>
+              <li>総説内の文章（原文のまま）</li>
+            </ul>
+          </div>
+          <div class="colgroup">
+            <span class="glabel">書誌情報</span>
+            <ul>
+              <li>その知見を支える総説内引用文献の書誌情報 <span class="sub">（著者名・タイトル・ジャーナル名・出版年・DOI など）</span></li>
+              <li>総説の筆頭著者</li>
+              <li>総説のタイトル</li>
+              <li>総説のDOI <span class="sub">（https://doi.org/... 形式）</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pagenum">14 / 22</div>
+</section>
+
+<!-- ============ Slide 15 — 整理③ 個別論文Introから引用文献を抽出 ============ -->
+<section class="slide">
+  <div class="blob blob-tl"></div>
+  <div class="blob blob-r"></div>
+  <div class="title-area"><span class="dots"></span><span class="bracket">[ 整理③：ガイドライン論文から引用文献を抽出する ]</span><span class="dots"></span></div>
+  <div class="panel">
+    <div class="stack">
+      <div class="sec top">
+        <h2>プロンプト ― ガイドラインから RQ 関連の引用文献をテーブル化</h2>
+        <div class="promptbox">
+          <span class="plabel">PROMPT</span>
+          このソースのうち<b>ガイドライン論文</b>から、<b>私のRQに関連する引用文献</b>を抽出してデータテーブルを作成してください。列に以下の項目を配置し、行に各論文を配置してください。
+        </div>
+      </div>
+      <div class="sec bot">
+        <h2>列に配置する項目</h2>
+        <div class="colgroups">
+          <div class="colgroup">
+            <span class="glabel">知見</span>
+            <ul>
+              <li>知見</li>
+              <li>ガイドライン内の文章（原文のまま）</li>
+            </ul>
+          </div>
+          <div class="colgroup">
+            <span class="glabel">書誌情報</span>
+            <ul>
+              <li>その知見を支えるガイドライン内引用文献の書誌情報 <span class="sub">（著者名・タイトル・ジャーナル名・出版年・DOI など）</span></li>
+              <li>ガイドラインの筆頭著者</li>
+              <li>ガイドラインのタイトル</li>
+              <li>ガイドラインのDOI <span class="sub">（https://doi.org/... 形式）</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pagenum">15 / 22</div>
+</section>
+
+<!-- ============ Slide 16 — 整理④ 同じPECOの先行研究を抽出 ============ -->
+<section class="slide">
+  <div class="blob blob-tl"></div>
+  <div class="blob blob-r"></div>
+  <div class="title-area"><span class="dots"></span><span class="bracket">[ 整理④：RQと同じ PECO の先行研究を抽出する ]</span><span class="dots"></span></div>
+  <div class="panel">
+    <div class="stack">
+      <div class="sec top">
+        <h2>プロンプト ― 同じ PECO の先行研究を一覧テーブル化</h2>
+        <div class="promptbox">
+          <span class="plabel">PROMPT</span>
+          このソースのうち<b>私のRQと同じ PECO</b> のソースから、以下の項目を抽出してデータテーブルを作成してください。項目が論文内に明記されていない場合は<b>「記載なし」</b>としてください。列に以下の項目を配置し、行に各論文を配置してください。
+        </div>
+      </div>
+      <div class="sec bot">
+        <h2>列に配置する項目</h2>
+        <div class="colgroups" style="grid-template-columns:1.15fr 0.85fr;">
+          <div class="colgroup">
+            <span class="glabel">研究内容</span>
+            <ul>
+              <li>研究の目的 <span class="sub">（何を明らかにしようとしたか）</span></li>
+              <li>研究デザイン <span class="sub">（RCT・前向きコホートなど）</span></li>
+              <li>PECO</li>
+              <li>主要な結論 <span class="sub">（著者が最も強調している発見）</span></li>
+              <li>研究の限界 <span class="sub">（著者が認める弱点・バイアスリスク）</span></li>
+            </ul>
+          </div>
+          <div class="colgroup">
+            <span class="glabel">書誌情報</span>
+            <ul>
+              <li>タイトル</li>
+              <li>著者名</li>
+              <li>発行年</li>
+              <li>研究実施国</li>
+              <li>DOI <span class="sub">（https://doi.org/... 形式）</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pagenum">16 / 22</div>
+</section>
+
+<!-- ============ Slide 17 — 特定→落とし込み ============ -->
+<section class="slide">
+  <div class="blob blob-tl"></div>
+  <div class="blob blob-r"></div>
+  <div class="title-area"><span class="dots"></span><span class="bracket">[ 特定 → 落とし込み：表をもとにRQを相談する ]</span><span class="dots"></span></div>
+  <div class="panel">
+    <div class="stack">
+      <div class="sec top">
+        <h2>特定 ― ギャップと「矛盾」を見つける</h2>
+        <p>整理した表（メモ＝ソース）に基づいて相談する。何が未解明か／研究間で結果が食い違う点とその理由を特定する（＝<b>新奇性・リサーチクエスチョンの核</b>）。役割は固定する（臨床疫学・生物統計の専門家／表に基づく／無ければ「記載なし」）。</p>
+      </div>
+      <div class="sec bot">
+        <h2>落とし込み ― 自分の研究案を評価する（相談プロンプトの型）</h2>
+        <p style="font-size:13px;">私のPECO／デザイン：［挿入］</p>
+        <ol>
+          <li>新規性</li>
+          <li>改善点（交絡・選択バイアス・サンプルサイズへの対策）</li>
+          <li>代替案（別RQ・別デザイン）を評価して／各主張の根拠ソースを示して</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <div class="pagenum">17 / 22</div>
+</section>
+
+<!-- ============ Slide 18 — 効く質問 ============ -->
+<section class="slide">
+  <div class="blob blob-tl"></div>
+  <div class="blob blob-r"></div>
+  <div class="title-area"><span class="dots"></span><span class="bracket">[ 研究計画を固める "効く" 質問 ]</span><span class="dots"></span></div>
+  <div class="panel">
+    <div class="iconlist">
+      <div class="iconrow" style="padding:12px 4px;">
+        <div class="ic">📐</div>
+        <div class="tb"><h2>効果量・イベント発生率を抽出する</h2><p>自分のサンプルサイズ設計の根拠にする</p></div>
+      </div>
+      <div class="iconrow" style="padding:12px 4px;">
+        <div class="ic">🔗</div>
+        <div class="tb"><h2>交絡因子の候補を洗い出す</h2><p>調整変数の設計に使う</p></div>
+      </div>
+      <div class="iconrow" style="padding:12px 4px;">
+        <div class="ic">🎯</div>
+        <div class="tb"><h2>アウトカムの定義・測定法の標準を知る</h2><p>自分のO（評価項目）の決定に使う</p></div>
+      </div>
+      <div class="iconrow" style="padding:12px 4px;">
+        <div class="ic">🛡️</div>
+        <div class="tb"><h2>査読者視点で弱点を予測する</h2><p>各論文の limitations を根拠に、先回りで設計を補強する</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="pagenum">18 / 22</div>
+</section>
+
+<!-- ============ Slide 19 — NotebookLMの仕組み（RAG） ============ -->
+<section class="slide">
+  <div class="blob blob-tl"></div>
+  <div class="blob blob-r"></div>
+  <div class="title-area"><span class="dots"></span><span class="bracket">[ NotebookLM の仕組み（RAG）― 絞り込んだコーパスが命 ]</span><span class="dots"></span></div>
+  <div class="panel">
+    <div class="stack">
+      <div class="sec top">
+        <h2>NotebookLM は RAG（検索拡張生成）で動く</h2>
+        <div class="ragflow">
+          <div class="ragchip">質問（RQ）</div>
+          <div class="ragarrow">▶</div>
+          <div class="ragchip">取り込んだソースから<br>関連箇所を検索</div>
+          <div class="ragarrow">▶</div>
+          <div class="ragchip">その箇所だけを<br>根拠に生成</div>
+          <div class="ragarrow">▶</div>
+          <div class="ragchip hl">出典付きで回答</div>
+        </div>
+        <p style="font-size:12.5px;margin-top:6px;">取り込んだ文献の中だけを根拠にするから、<b>出典を追え、ハルシネーションが激減</b>する。</p>
+      </div>
+      <div class="sec bot">
+        <h2>だから「大量に放り込む」ほど良いわけではない</h2>
+        <p>無関係な論文が多いほど検索が<b>ノイズ</b>を拾い、回答がぼやける。<b>RQ（PECO）を明確にして関連文献に絞る</b>ほど、検索の的中率が上がり、対話の答えも鋭くなる。</p>
+        <div style="display:flex;gap:12px;margin-top:8px;">
+          <div class="corpusbox bad"><b style="color:#C0392B;">✕ 大量・雑多に放り込む</b><br>検索がノイズを拾い、精度が落ちる</div>
+          <div class="corpusbox good"><b style="color:var(--primary);">✓ RQで絞ったコーパス</b><br>検索が的確・回答が鋭くなる</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pagenum">19 / 22</div>
+</section>
+
+<!-- ============ Slide 20 — 強みと限界 比較 ============ -->
+<section class="slide">
+  <div class="blob blob-tl"></div>
+  <div class="blob blob-r"></div>
+  <div class="title-area"><span class="dots"></span><span class="bracket">[ NotebookLM の強み と 限界 ]</span><span class="dots"></span></div>
+  <div class="panel">
+    <div class="cmp">
+      <div class="lead">同じ「AI活用」でも根拠の確かさが決定的に違う。ただし NotebookLM は取り込んだ論文（コーパス）の中しか見ないため、<b>網羅性が前提</b>（→ オープンアクセス偏りは PubMed 等で補完する）。</div>
+      <div class="cols">
+        <div class="col good">
+          <h2>NotebookLM の賢いライブラリ</h2>
+          <ul>
+            <li><span class="m">✓</span>取り込んだ論文だけを根拠に回答</li>
+            <li><span class="m">✓</span>出典（どの論文のどこか）を遡れる</li>
+            <li><span class="m">✓</span>ハルシネーションが激減</li>
+            <li><span class="m">✓</span>自分で集め確認した文献で構成</li>
+          </ul>
+        </div>
+        <div class="col bad">
+          <h2>生成AIに丸投げ（一発回答）</h2>
+          <ul>
+            <li><span class="m">✕</span>出典が不明</li>
+            <li><span class="m">✕</span>存在しない論文を引用しがち</li>
+            <li><span class="m">✕</span>オープンアクセスに偏る</li>
+            <li><span class="m">✕</span>検証ができない</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pagenum">20 / 22</div>
+</section>
+
+<!-- ============ Slide 21 — まとめ ============ -->
+<section class="slide">
+  <div class="blob blob-tl"></div>
+  <div class="blob blob-r"></div>
+  <div class="title-area"><span class="dots"></span><span class="bracket">[ まとめ ]</span><span class="dots"></span></div>
+  <div class="panel">
+    <div class="summary">
+      <div class="slabel">SUMMARY</div>
+      <div class="spoint">
+        <div class="chk">✓</div>
+        <div>
+          <div class="st">AIの「一発回答」は鵜呑みにしない</div>
+          <div class="sb">ハルシネーションとオープンアクセス偏りがある。引用は実在と全文を自分で確認し、重要な購読論文は自分で入手する。</div>
+        </div>
+      </div>
+      <div class="spoint">
+        <div class="chk">✓</div>
+        <div>
+          <div class="st">RQ（PECO）を明確にして「絞り込む」</div>
+          <div class="sb">NotebookLM は RAG。大量に放り込むほど良いわけではなく、RQで絞った的確なコーパスほど検索・対話の精度が上がる。</div>
+        </div>
+      </div>
+      <div class="spoint">
+        <div class="chk">✓</div>
+        <div>
+          <div class="st">手順を踏んで研究案を磨く</div>
+          <div class="sb">RQ具体化 → Deep Research で調査 → Paperpile／NotebookLM で整理（表）→ 特定（ギャップ・矛盾）→ 落とし込みで評価。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pagenum">21 / 22</div>
+</section>
+
+<!-- ============ Slide 22 — クロージング ============ -->
+<section class="slide closing">
+  <div class="blob blob-tl"></div>
+  <div class="blob blob-r"></div>
+  <div class="blob blob-bl"></div>
+  <div class="rule"></div>
+  <div class="main">ご参加ありがとうございました</div>
+  <div class="en">Thank you for your attention</div>
+  <div class="pagenum">22 / 22</div>
+</section>
+
+</body>
+</html>
