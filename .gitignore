@@ -1,0 +1,12 @@
+# 作業用・非公開ファイル（GitHub Pages に公開しない）
+*.pdf
+*.PDF
+*.key
+
+# スライド設計書（作業用ソース。公開するのは slides.html のみ）
+/SLIDE-DECK-rationale-handson.md
+/SLIDE-DECK-rationale-handson/SLIDE-DECK-rationale-handson.md
+
+# その他の作業メモ
+/handson2026_1.md
+/rationale_presen2026.md
